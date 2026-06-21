@@ -178,6 +178,7 @@ if prompt := st.chat_input("Teach Cozy..."):
             st.session_state.messages.append({"role": "assistant", "content": reply})
         else:
             st.session_state.topic = prompt
+            st.session_state.agent.set_topic(prompt)
             with st.spinner("Generating learning outcomes...", expanded=False):
                 st.session_state.outcomes_agent.generate_outcomes(prompt)
 
